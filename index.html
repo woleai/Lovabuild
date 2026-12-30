@@ -40,7 +40,7 @@
             "@type": "Offer",
             "price": "50000",
             "priceCurrency": "NGN",
-            "url": "https://paystack.shop/pay/jyf7vpcxgh",
+            "url": "https://lovabuild.com/#pricing",
             "availability": "https://schema.org/InStock"
           }
         },
@@ -55,7 +55,7 @@
             "@type": "Offer",
             "price": "100000",
             "priceCurrency": "NGN",
-            "url": "https://paystack.shop/pay/8ayxhq3e0u",
+            "url": "https://lovabuild.com/#pricing",
             "availability": "https://schema.org/InStock"
           }
         },
@@ -70,7 +70,7 @@
             "@type": "Offer",
             "price": "150000",
             "priceCurrency": "NGN",
-            "url": "https://paystack.shop/pay/jd9h3lmd1f",
+            "url": "https://lovabuild.com/#studio",
             "availability": "https://schema.org/InStock"
           }
         }
@@ -865,6 +865,103 @@
       @media (max-width:560px){
         .hero-brand{ max-width:340px; }
       }
+
+      /* ---------- in-site Paystack checkout ---------- */
+      button.unlock-link{
+        background:none; border:none; padding:0; cursor:pointer; text-decoration:underline;
+      }
+      body.checkout-open{ overflow:hidden; }
+      .checkout-overlay{
+        position:fixed; inset:0; z-index:120; display:none;
+        align-items:center; justify-content:center; padding:18px;
+        background:rgba(43,22,8,.72); backdrop-filter:blur(4px);
+        overflow-y:auto;
+      }
+      .checkout-overlay.open{ display:flex; }
+      .checkout-dialog{
+        width:100%; max-width:480px; max-height:calc(100dvh - 36px); overflow-y:auto;
+        background:var(--paper); color:var(--ink);
+        border:3px solid var(--ink); border-radius:26px;
+        box-shadow:0 24px 54px rgba(0,0,0,.5); position:relative;
+      }
+      .checkout-head{
+        background:var(--espresso); color:var(--cream);
+        background-image:radial-gradient(circle, rgba(217,164,65,.2) 1.15px, transparent 1.3px);
+        background-size:22px 22px;
+        padding:26px 28px 22px; border-bottom:3px solid var(--ink);
+        border-radius:23px 23px 0 0; position:relative;
+      }
+      .checkout-kicker{
+        font-family:"Manrope",sans-serif; font-weight:800; text-transform:uppercase;
+        letter-spacing:.12em; font-size:.74rem; color:var(--caramel-bright); display:block; margin-bottom:8px;
+      }
+      .checkout-head h2{
+        font-family:"Sora",sans-serif; font-weight:800; font-size:1.7rem; line-height:1.1;
+        margin:0 44px 6px 0; color:#fff;
+      }
+      .checkout-blurb{ margin:0; color:#D8C6A8; font-weight:600; font-size:.98rem; max-width:22rem; }
+      .checkout-price{
+        font-family:"Sora",sans-serif; font-weight:800; font-size:2rem; color:var(--caramel-bright);
+        margin-top:14px; line-height:1;
+      }
+      .checkout-price small{ font-size:.85rem; color:#D8C6A8; font-weight:700; }
+      .checkout-close{
+        position:absolute; top:16px; right:16px; width:42px; height:42px; border-radius:50%;
+        background:var(--cream); border:2.5px solid var(--ink); color:var(--ink);
+        font-size:1.05rem; font-weight:800; cursor:pointer; display:grid; place-items:center;
+        box-shadow:0 3px 8px rgba(0,0,0,.35);
+      }
+      .checkout-body{ padding:24px 28px 28px; }
+      .checkout-body .field input[aria-invalid="true"]{ border-color:#B3261E; background:#FFF3F1; }
+      .field-error{ display:none; color:#B3261E; font-weight:700; font-size:.88rem; margin:6px 0 0; }
+      .field-error.show{ display:block; }
+      .checkout-status{
+        display:none; border:2.5px solid var(--ink); border-radius:16px;
+        background:#FAF0DA; padding:14px 16px; font-weight:700; margin-bottom:18px;
+      }
+      .checkout-status.show{ display:block; }
+      .checkout-pay{ width:100%; font-size:1.12rem; padding:16px 24px; }
+      .checkout-pay[disabled]{ opacity:.65; cursor:wait; transform:none; }
+      .checkout-note{
+        text-align:center; color:var(--ink-soft); font-weight:700; font-size:.88rem; margin:14px 0 0;
+      }
+      .checkout-fallback{
+        display:none; border:2.5px dashed var(--caramel-deep); border-radius:16px;
+        background:#FFFDF7; padding:16px; margin-top:18px; font-weight:600;
+      }
+      .checkout-fallback.show{ display:block; }
+      .checkout-fallback p{ margin:0 0 10px; }
+      .checkout-fallback a{ color:var(--caramel-deep); font-weight:800; text-underline-offset:3px; }
+      .checkout-success{ display:none; text-align:left; }
+      .checkout-success.show{ display:block; }
+      .checkout-success .success-mark{
+        width:60px; height:60px; border-radius:50%; background:var(--caramel);
+        border:3px solid var(--ink); display:grid; place-items:center; margin-bottom:16px;
+        box-shadow:0 4px 10px rgba(43,22,8,.2);
+      }
+      .checkout-success h3{
+        font-family:"Sora",sans-serif; font-weight:800; font-size:1.5rem; margin:0 0 8px; line-height:1.15;
+      }
+      .checkout-success p{ margin:0 0 12px; font-weight:600; color:#4A2E18; }
+      .checkout-ref{
+        border:2.5px solid var(--ink); border-radius:16px; background:var(--card);
+        padding:14px 16px; margin:16px 0; font-weight:700; word-break:break-all;
+      }
+      .checkout-ref span{
+        display:block; text-transform:uppercase; letter-spacing:.1em; font-size:.72rem;
+        font-weight:800; color:var(--caramel-deep); margin-bottom:4px;
+      }
+      .checkout-success ol{ margin:0 0 20px; padding-left:22px; display:grid; gap:9px; font-weight:600; color:#4A2E18; }
+      .checkout-success a.mail{ color:var(--caramel-deep); font-weight:800; }
+      .checkout-success .btn{ width:100%; }
+      @media (max-width:560px){
+        .checkout-overlay{ padding:10px; align-items:flex-start; }
+        .checkout-dialog{ max-height:calc(100dvh - 20px); border-radius:22px; }
+        .checkout-head{ padding:22px 20px 18px; border-radius:19px 19px 0 0; }
+        .checkout-body{ padding:20px 20px 24px; }
+        .checkout-head h2{ font-size:1.45rem; }
+        .checkout-price{ font-size:1.7rem; }
+      }
     </style>
   </head>
   <body>
@@ -894,7 +991,7 @@
           <a href="#studio">The Studio</a>
           <a href="#pricing">Pricing</a>
           <a href="#faq">FAQ</a>
-          <a href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener" class="btn btn-caramel btn-small">Join — ₦50,000 →</a>
+          <button type="button" data-checkout-plan="academy" class="btn btn-caramel btn-small">Join — ₦50,000 →</button>
         </nav>
       </div>
     </header>
@@ -919,10 +1016,10 @@
               <p><span class="dot-live"></span>Founding cohort — <strong>enrolment open now</strong></p>
             </div>
             <div class="hero-ctas">
-              <a href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener" class="btn btn-caramel">Join the Academy — ₦50,000 →</a>
+              <button type="button" data-checkout-plan="academy" class="btn btn-caramel">Join the Academy — ₦50,000 →</button>
               <a href="#curriculum" class="btn">See the Curriculum</a>
             </div>
-            <p style="margin:16px 0 0;font-weight:700;font-size:.92rem;color:#D8C6A8">Pay securely in naira with <strong style="color:#fff">Paystack</strong> — cards, bank transfer &amp; more at checkout.</p>
+            <p style="margin:16px 0 0;font-weight:700;font-size:.92rem;color:#D8C6A8">Pay securely in naira with <strong style="color:#fff">Paystack</strong> — cards, bank transfer &amp; more, without leaving Lovabuild.</p>
           </div>
           <div class="hero-visual">
             <span class="sticker sticker-crafts">apps · ads · drama · film ✦</span>
@@ -1002,7 +1099,7 @@
               <span class="num">02</span>
               <span class="step-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg></span>
               <h3>Pay on Paystack</h3>
-              <p>Secure checkout in naira with <strong>Paystack</strong> — cards, bank transfer &amp; more. Keep your receipt; it is your proof of payment.</p>
+              <p>Secure checkout in naira with <strong>Paystack</strong>, right here on Lovabuild — cards, bank transfer &amp; more. Keep your receipt; it is your proof of payment.</p>
             </article>
             <article class="step">
               <span class="num">03</span>
@@ -1432,7 +1529,7 @@
 
           <div class="unlock-cta">
             <span class="hand">want to unlock everything? ↓</span>
-            <a href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener" class="btn btn-caramel" style="font-size:1.15rem;padding:16px 34px">Join the Academy — ₦50,000 · All 3 Tracks →</a>
+            <button type="button" data-checkout-plan="academy" class="btn btn-caramel" style="font-size:1.15rem;padding:16px 34px">Join the Academy — ₦50,000 · All 3 Tracks →</button>
             <small>Lifetime access · Self-paced · Pay in naira with Paystack, then hub access is activated for your email</small>
           </div>
         </div>
@@ -1495,12 +1592,12 @@
               </button>
               <div class="module-body">
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">01</span><span class="l-name">Welcome — the Lovabuild way of building</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Talking to AI so it builds what you meant</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Talking to AI so it builds what you meant</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">03</span><span class="l-name">Context windows, tokens &amp; choosing the right model</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">The builder's toolkit: Lovable, Cursor, Bolt, Replit &amp; co.</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">The builder's toolkit: Lovable, Cursor, Bolt, Replit &amp; co.</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">05</span><span class="l-name">Planning before prompting: the one-page build plan</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Reading code you didn't write (without fear)</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Version control for humans: never lose your work</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Reading code you didn't write (without fear)</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Version control for humans: never lose your work</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1516,11 +1613,11 @@
               </button>
               <div class="module-body">
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">01</span><span class="l-name">Scaffolding your first app from one good prompt</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Design that doesn't look AI-made: type, colour, spacing</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Forms, pages &amp; flows that feel finished</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Fixing AI mistakes without breaking everything</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Deploy day: custom domain, live link, first users</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">The weekend launch checklist</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Design that doesn't look AI-made: type, colour, spacing</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Forms, pages &amp; flows that feel finished</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Fixing AI mistakes without breaking everything</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Deploy day: custom domain, live link, first users</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">The weekend launch checklist</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1535,14 +1632,14 @@
                 <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
               </button>
               <div class="module-body">
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Thinking in data: tables, rows &amp; relationships</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Supabase without tears: your backend in an afternoon</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Logins, accounts &amp; dashboards</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Taking payments: cards, transfers &amp; subscriptions</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Emails, notifications &amp; automations</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Security basics your users deserve</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Speed &amp; polish: making it feel professional</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">08</span><span class="l-name">Testing with real humans before launch</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Thinking in data: tables, rows &amp; relationships</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Supabase without tears: your backend in an afternoon</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Logins, accounts &amp; dashboards</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Taking payments: cards, transfers &amp; subscriptions</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Emails, notifications &amp; automations</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Security basics your users deserve</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Speed &amp; polish: making it feel professional</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">08</span><span class="l-name">Testing with real humans before launch</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1557,12 +1654,12 @@
                 <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
               </button>
               <div class="module-body">
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Agents vs chatbots: what businesses actually buy</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Build a support agent trained on your business</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Automating enquiries, bookings &amp; follow-ups</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Connecting your tools into one workflow</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Guardrails: keeping agents accurate &amp; on-brand</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Selling automation to local businesses</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Agents vs chatbots: what businesses actually buy</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Build a support agent trained on your business</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Automating enquiries, bookings &amp; follow-ups</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Connecting your tools into one workflow</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Guardrails: keeping agents accurate &amp; on-brand</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Selling automation to local businesses</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1577,13 +1674,13 @@
                 <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
               </button>
               <div class="module-body">
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Pricing your product (and yourself) with confidence</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Your first 10 users: the unsexy playbook</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Writing proposals clients say yes to</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Portfolio &amp; proof: showing work that sells</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Freelance, product or studio? Choosing your lane</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Contracts, deposits &amp; protecting your work</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Capstone review &amp; launch day</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Pricing your product (and yourself) with confidence</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Your first 10 users: the unsexy playbook</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Writing proposals clients say yes to</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Portfolio &amp; proof: showing work that sells</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Freelance, product or studio? Choosing your lane</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Contracts, deposits &amp; protecting your work</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Capstone review &amp; launch day</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
           </div>
@@ -1606,10 +1703,10 @@
               </button>
               <div class="module-body">
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">01</span><span class="l-name">The 3-second rule: anatomy of a scroll-stopper</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Angles: one product, ten different ads</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Angles: one product, ten different ads</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">03</span><span class="l-name">Writing hooks &amp; scripts with AI (that don't sound like AI)</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Studying winners: teardowns of ads that print money</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Briefs: turning a client's product into a plan</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Studying winners: teardowns of ads that print money</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Briefs: turning a client's product into a plan</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1625,12 +1722,12 @@
               </button>
               <div class="module-body">
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">01</span><span class="l-name">Product shots that look photographed, not generated</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Lighting, angles &amp; backgrounds that sell</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Keeping the product identical across 20 images</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Ad layouts: text, hierarchy &amp; the offer</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Sizes &amp; formats for every platform</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Before/after &amp; comparison ads</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Quality control: the 10-point asset check</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Lighting, angles &amp; backgrounds that sell</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Keeping the product identical across 20 images</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Ad layouts: text, hierarchy &amp; the offer</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Sizes &amp; formats for every platform</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Before/after &amp; comparison ads</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Quality control: the 10-point asset check</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1645,13 +1742,13 @@
                 <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
               </button>
               <div class="module-body">
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Why UGC outsells polished ads</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">AI presenters &amp; avatars that feel human</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Voices: cloning, casting &amp; delivery</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Product demos &amp; unboxings, generated</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Captions, pacing &amp; the edit</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Variations: 1 script, 5 ads</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Delivering client-ready files</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Why UGC outsells polished ads</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">AI presenters &amp; avatars that feel human</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Voices: cloning, casting &amp; delivery</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Product demos &amp; unboxings, generated</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Captions, pacing &amp; the edit</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Variations: 1 script, 5 ads</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Delivering client-ready files</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1666,13 +1763,13 @@
                 <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
               </button>
               <div class="module-body">
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Packaging: starter packs, campaigns &amp; retainers</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Pricing per asset vs per outcome</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">The free-sample outreach that lands brands</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Revisions without tears: scope &amp; boundaries</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Reading results: which ads to scale</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Rights, usage &amp; licensing your work</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Capstone review &amp; your first pitch</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Packaging: starter packs, campaigns &amp; retainers</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Pricing per asset vs per outcome</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">The free-sample outreach that lands brands</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Revisions without tears: scope &amp; boundaries</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Reading results: which ads to scale</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Rights, usage &amp; licensing your work</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Capstone review &amp; your first pitch</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
           </div>
@@ -1695,11 +1792,11 @@
               </button>
               <div class="module-body">
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">01</span><span class="l-name">The AI filmmaker's mindset: director, not operator</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Story shapes: hooks, turns &amp; endings in 3 acts</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Story shapes: hooks, turns &amp; endings in 3 acts</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">03</span><span class="l-name">Writing dialogue people actually say</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Scene breakdowns &amp; shot lists</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Designing for the tools: shots AI nails every time</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Storyboarding your film before generating a frame</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Scene breakdowns &amp; shot lists</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Designing for the tools: shots AI nails every time</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Storyboarding your film before generating a frame</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1715,11 +1812,11 @@
               </button>
               <div class="module-body">
                 <div class="lesson"><span class="l-ico" style="background:var(--caramel)"><svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg></span><span class="l-num">01</span><span class="l-name">Building a character sheet that locks the look</span><span class="free-pill">Free preview</span></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Faces, wardrobe &amp; signature props</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Locations &amp; worlds that stay consistent</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Casting voices for your characters</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Fixing drift: when scene 9 stops matching scene 1</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Your cast bible: documenting the whole world</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Faces, wardrobe &amp; signature props</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Locations &amp; worlds that stay consistent</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Casting voices for your characters</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Fixing drift: when scene 9 stops matching scene 1</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Your cast bible: documenting the whole world</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1734,14 +1831,14 @@
                 <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
               </button>
               <div class="module-body">
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Prompting the camera: shots, lenses &amp; movement</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Directing emotion &amp; performance</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Dialogue scenes &amp; lip-sync that lands</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Sound design &amp; music without copyright traps</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">The edit: pacing, cuts &amp; colour</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Captions &amp; formats: Shorts, Reels &amp; the big screen</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Trailers, posters &amp; thumbnails that get clicks</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">08</span><span class="l-name">Premiere checklist: exporting the final cut</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">Prompting the camera: shots, lenses &amp; movement</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Directing emotion &amp; performance</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Dialogue scenes &amp; lip-sync that lands</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Sound design &amp; music without copyright traps</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">The edit: pacing, cuts &amp; colour</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Captions &amp; formats: Shorts, Reels &amp; the big screen</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Trailers, posters &amp; thumbnails that get clicks</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">08</span><span class="l-name">Premiere checklist: exporting the final cut</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
             <div class="module">
@@ -1756,14 +1853,14 @@
                 <span class="chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
               </button>
               <div class="module-body">
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">From short film to series: the episode engine</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Channel strategy: hooks in the first 2 seconds</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Posting rhythm &amp; reading retention</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Monetisation paths: ads, sponsors, client films</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Brand films: getting commissioned</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Rights &amp; originality: staying on the right side</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Building your production system</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
-                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">08</span><span class="l-name">Capstone premiere &amp; review</span><span class="lock-pill">Locked</span><a class="unlock-link" href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener">Join to unlock →</a></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">01</span><span class="l-name">From short film to series: the episode engine</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">02</span><span class="l-name">Channel strategy: hooks in the first 2 seconds</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">03</span><span class="l-name">Posting rhythm &amp; reading retention</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">04</span><span class="l-name">Monetisation paths: ads, sponsors, client films</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">05</span><span class="l-name">Brand films: getting commissioned</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">06</span><span class="l-name">Rights &amp; originality: staying on the right side</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">07</span><span class="l-name">Building your production system</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
+                <div class="lesson"><span class="l-ico" style="background:var(--card)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="l-num">08</span><span class="l-name">Capstone premiere &amp; review</span><span class="lock-pill">Locked</span><button type="button" data-checkout-plan="academy" class="unlock-link">Join to unlock →</button></div>
               </div>
             </div>
           </div>
@@ -1777,7 +1874,7 @@
                 <li><strong>Access will be activated</strong> for that email — watch your inbox for your hub invitation.</li>
                 <li><strong>If access does not arrive,</strong> email <a class="mail" href="mailto:wole@iselectdigital.com">wole@iselectdigital.com</a> with your receipt and we will sort it out.</li>
               </ol>
-              <a href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener" class="btn btn-gold">Join the Academy — ₦50,000 →</a>
+              <button type="button" data-checkout-plan="academy" class="btn btn-gold">Join the Academy — ₦50,000 →</button>
             </div>
             <div class="hub-card">
               <h3>Already paid? Request hub access</h3>
@@ -1899,7 +1996,7 @@
                 </div>
               </div>
               <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-                <a href="https://paystack.shop/pay/jd9h3lmd1f" target="_blank" rel="noopener" class="btn btn-gold">Brief the Studio — ₦150,000 →</a>
+                <button type="button" data-checkout-plan="studio" class="btn btn-gold">Brief the Studio — ₦150,000 →</button>
                 <span class="hand" style="color:var(--caramel-bright);font-size:1.3rem">pay on Paystack, then send your brief ✦</span>
               </div>
             </div>
@@ -2029,7 +2126,7 @@
             <h2 class="display">Pick your <span class="wavy">seat</span>.</h2>
             <span class="hand">Africa first — pay in naira with Paystack</span>
             <div>
-              <p class="currency-note" style="font-weight:700;color:var(--ink-soft);font-size:.95rem;margin-top:12px">One payment, in naira, through secure Paystack checkout. After payment, hub access is activated for the email you paid with.</p>
+              <p class="currency-note" style="font-weight:700;color:var(--ink-soft);font-size:.95rem;margin-top:12px">One payment, in naira, through secure Paystack checkout right here on Lovabuild — you never leave the site to pay. After payment, hub access is activated for the email you paid with.</p>
               <div class="pay-badges">
                 <span class="pay-badge"><i style="background:#00C3F7"></i> Paystack — ₦ NGN · cards, bank transfer &amp; more</span>
               </div>
@@ -2049,7 +2146,7 @@
                 <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#C68A3C"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Prompt library &amp; AI glossary included</li>
                 <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#C68A3C"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lifetime access &amp; all future updates</li>
               </ul>
-              <a href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener" class="btn btn-caramel">Join the Academy — ₦50,000 →</a>
+              <button type="button" data-checkout-plan="academy" class="btn btn-caramel">Join the Academy — ₦50,000 →</button>
             </article>
 
             <article class="price-card featured">
@@ -2066,7 +2163,7 @@
                 <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#D9A441"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#2B1608" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Shadow the Studio on live client work</li>
                 <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#D9A441"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#2B1608" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>First refusal on studio overflow briefs</li>
               </ul>
-              <a href="https://paystack.shop/pay/8ayxhq3e0u" target="_blank" rel="noopener" class="btn btn-gold">Join the Inner Circle — ₦100,000 →</a>
+              <button type="button" data-checkout-plan="inner-circle" class="btn btn-gold">Join the Inner Circle — ₦100,000 →</button>
             </article>
 
             <article class="price-card">
@@ -2082,10 +2179,10 @@
                 <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#C68A3C"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Two revision rounds on every deliverable</li>
                 <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#C68A3C"/><path d="m8.5 12.5 2.4 2.4 4.6-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Monthly retainers for ongoing content</li>
               </ul>
-              <a href="https://paystack.shop/pay/jd9h3lmd1f" target="_blank" rel="noopener" class="btn">Brief the Studio — ₦150,000 →</a>
+              <button type="button" data-checkout-plan="studio" class="btn">Brief the Studio — ₦150,000 →</button>
             </article>
           </div>
-          <p style="text-align:center;margin-top:26px" class="hand"><span style="font-size:1.35rem;color:var(--caramel-deep)">secure Paystack checkout in naira — cards, bank transfer &amp; more ✿</span></p>
+          <p style="text-align:center;margin-top:26px" class="hand"><span style="font-size:1.35rem;color:var(--caramel-deep)">secure Paystack checkout in naira, without leaving Lovabuild — cards, bank transfer &amp; more ✿</span></p>
         </div>
       </section>
 
@@ -2192,7 +2289,7 @@
               </button>
               <div class="faq-body"><div class="faq-body-inner">
                 <p>In naira, through <strong>Paystack</strong>. The Academy is <strong>₦50,000</strong>, the Inner Circle is <strong>₦100,000</strong>, and a Studio commission is <strong>₦150,000</strong> — one payment each.</p>
-                <p>Paystack accepts cards, bank transfer and more at checkout. Every Join and Brief button on this page opens the right Paystack checkout in a new tab.</p>
+                <p>Paystack accepts cards, bank transfer and more. Every Join and Brief button on this page opens a secure Paystack payment form right here on Lovabuild, so you never leave the site to pay.</p>
               </div></div>
             </div>
             <div class="faq">
@@ -2224,8 +2321,8 @@
                 <span class="fee-label">Academy — all 3 tracks</span>
                 <span style="text-align:right"><span class="fee-price">₦50,000</span></span>
               </div>
-              <a href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener" class="btn btn-caramel" style="font-size:1.12rem">Join the Academy — ₦50,000 →</a>
-              <small>Lifetime access · Self-paced · Pay in naira with Paystack</small>
+              <button type="button" data-checkout-plan="academy" class="btn btn-caramel" style="font-size:1.12rem">Join the Academy — ₦50,000 →</button>
+              <small>Lifetime access · Self-paced · Pay in naira with Paystack, without leaving Lovabuild</small>
             </div>
           </div>
         </div>
@@ -2258,13 +2355,70 @@
         <span class="pill pill-caramel">Founding cohort</span>
         <div class="offer-text">
           <b>The Academy — <span class="now">₦50,000</span> · all 3 tracks</b>
-          <small>Pay in naira with Paystack — cards, bank transfer &amp; more. Hub access is activated for the email you pay with.</small>
+          <small>Pay in naira with Paystack without leaving Lovabuild — cards, bank transfer &amp; more. Hub access is activated for the email you pay with.</small>
         </div>
-        <a href="https://paystack.shop/pay/jyf7vpcxgh" target="_blank" rel="noopener" class="btn btn-caramel btn-small">Join — ₦50,000 →</a>
+        <button type="button" data-checkout-plan="academy" class="btn btn-caramel btn-small">Join — ₦50,000 →</button>
         <button class="offer-close" id="offerClose" aria-label="Dismiss offer bar">✕</button>
       </div>
     </div>
 
+
+    <!-- ══════════ IN-SITE PAYSTACK CHECKOUT ══════════ -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+      <div class="checkout-dialog" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" aria-describedby="checkoutBlurb">
+        <div class="checkout-head">
+          <span class="checkout-kicker">Lovabuild checkout · Paystack</span>
+          <h2 id="checkoutTitle">Join the Academy</h2>
+          <p class="checkout-blurb" id="checkoutBlurb">All 3 tracks — Build, Ads &amp; Film. 88 lessons, lifetime access, members hub included.</p>
+          <div class="checkout-price"><span id="checkoutPrice">₦50,000</span> <small>one payment · NGN</small></div>
+          <button type="button" class="checkout-close" id="checkoutClose" aria-label="Close checkout">✕</button>
+        </div>
+        <div class="checkout-body">
+          <div id="checkoutFormView">
+            <div class="checkout-status" id="checkoutStatus" role="status" aria-live="polite"></div>
+            <form id="checkoutForm" novalidate>
+              <div class="field">
+                <label for="cName">Full name</label>
+                <input id="cName" name="name" type="text" autocomplete="name" required placeholder="e.g. Adaeze Okafor" aria-describedby="cNameError" />
+                <p class="field-error" id="cNameError">Please enter your full name.</p>
+              </div>
+              <div class="field">
+                <label for="cEmail">Email address</label>
+                <input id="cEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="cEmailError" />
+                <p class="field-error" id="cEmailError">Please enter a valid email address — your access will be activated for this email.</p>
+              </div>
+              <div class="field">
+                <label for="cPhone">Phone number</label>
+                <input id="cPhone" name="phone" type="tel" autocomplete="tel" required placeholder="e.g. 0803 000 0000" aria-describedby="cPhoneError" />
+                <p class="field-error" id="cPhoneError">Please enter a valid phone number.</p>
+              </div>
+              <button type="submit" class="btn btn-caramel checkout-pay" id="checkoutPay">Pay ₦50,000 with Paystack →</button>
+              <p class="checkout-note">Secure payment by Paystack — cards, bank transfer &amp; more, without leaving Lovabuild.</p>
+            </form>
+            <div class="checkout-fallback" id="checkoutFallback">
+              <p><strong>The in-site payment form could not open.</strong> You can still pay securely using the fallback Paystack payment link for this plan:</p>
+              <a id="checkoutFallbackLink" href="#" target="_blank" rel="noopener">Open the fallback Paystack payment link →</a>
+            </div>
+          </div>
+          <div class="checkout-success" id="checkoutSuccess">
+            <div class="success-mark" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2B1608" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+            </div>
+            <h3 id="checkoutSuccessTitle" tabindex="-1">Payment received — welcome to Lovabuild!</h3>
+            <p id="checkoutSuccessText">Thank you for joining the Academy.</p>
+            <div class="checkout-ref"><span>Your payment reference</span><strong id="checkoutReference"></strong></div>
+            <ol>
+              <li><strong>Keep your Paystack receipt</strong> and the reference above.</li>
+              <li><strong>Hub access will be activated</strong> for the email you paid with — watch your inbox for your invitation.</li>
+              <li><strong>If access does not arrive,</strong> email <a class="mail" href="mailto:wole@iselectdigital.com">wole@iselectdigital.com</a> with your receipt and reference.</li>
+            </ol>
+            <button type="button" class="btn btn-caramel" id="checkoutDone">Done — back to Lovabuild</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
     <script>
       (function () {
         "use strict";
@@ -2416,6 +2570,236 @@
             var subject = encodeURIComponent("Lovabuild hub access request — " + plan);
             var bodyText = encodeURIComponent(lines.join("\n"));
             window.location.href = "mailto:wole@iselectdigital.com?subject=" + subject + "&body=" + bodyText;
+          });
+        }
+
+        /* ---------- In-site Paystack Inline checkout ----------
+           Visitors pay in a Paystack popup inside Lovabuild; they never
+           leave the site. The key below is the Paystack public key,
+           which is safe to embed in frontend code. */
+        var PAYSTACK_PUBLIC_KEY = "pk_live_2790fc5e705fa5c08aa4bbb5165e6766908e97b3";
+        var CHECKOUT_PLANS = {
+          "academy": {
+            name: "The Academy",
+            title: "Join the Academy",
+            blurb: "All 3 tracks — Build, Ads & Film. 88 lessons, lifetime access, members hub included.",
+            displayPrice: "₦50,000",
+            amountKobo: 5000000,
+            successText: "Thank you for joining the Academy — all 3 tracks, 88 lessons, lifetime access.",
+            fallbackUrl: "https://paystack.shop/pay/jyf7vpcxgh"
+          },
+          "inner-circle": {
+            name: "The Inner Circle",
+            title: "Join the Inner Circle",
+            blurb: "Everything in the Academy, plus monthly 1-on-1 strategy calls with Wole and priority project reviews.",
+            displayPrice: "₦100,000",
+            amountKobo: 10000000,
+            successText: "Thank you for joining the Inner Circle — the Academy plus monthly 1-on-1 calls with Wole.",
+            fallbackUrl: "https://paystack.shop/pay/8ayxhq3e0u"
+          },
+          "studio": {
+            name: "Studio Commission",
+            title: "Brief the Studio",
+            blurb: "Done-for-you AI ads, UGC, brand films and product visuals, produced by the Lovabuild Studio.",
+            displayPrice: "₦150,000",
+            amountKobo: 15000000,
+            successText: "Thank you for booking the Lovabuild Studio. Send your brief to wole@iselectdigital.com and we will scope your production with you.",
+            fallbackUrl: "https://paystack.shop/pay/jd9h3lmd1f"
+          }
+        };
+
+        var checkoutOverlay = document.getElementById("checkoutOverlay");
+        var checkoutForm = document.getElementById("checkoutForm");
+        if (checkoutOverlay && checkoutForm) {
+          var checkoutTitle = document.getElementById("checkoutTitle");
+          var checkoutBlurb = document.getElementById("checkoutBlurb");
+          var checkoutPrice = document.getElementById("checkoutPrice");
+          var checkoutPay = document.getElementById("checkoutPay");
+          var checkoutStatus = document.getElementById("checkoutStatus");
+          var checkoutFallback = document.getElementById("checkoutFallback");
+          var checkoutFallbackLink = document.getElementById("checkoutFallbackLink");
+          var checkoutFormView = document.getElementById("checkoutFormView");
+          var checkoutSuccess = document.getElementById("checkoutSuccess");
+          var checkoutSuccessTitle = document.getElementById("checkoutSuccessTitle");
+          var checkoutSuccessText = document.getElementById("checkoutSuccessText");
+          var checkoutReference = document.getElementById("checkoutReference");
+          var cName = document.getElementById("cName");
+          var cEmail = document.getElementById("cEmail");
+          var cPhone = document.getElementById("cPhone");
+          var currentPlanKey = "academy";
+          var lastOpener = null;
+          var paymentCompleted = false;
+
+          function currentPlan() { return CHECKOUT_PLANS[currentPlanKey]; }
+
+          function setFieldError(input, errorId, invalid) {
+            input.setAttribute("aria-invalid", invalid ? "true" : "false");
+            document.getElementById(errorId).classList.toggle("show", invalid);
+            return !invalid;
+          }
+
+          function showStatus(message) {
+            checkoutStatus.textContent = message;
+            checkoutStatus.classList.add("show");
+          }
+
+          function hideStatus() {
+            checkoutStatus.textContent = "";
+            checkoutStatus.classList.remove("show");
+          }
+
+          function showFallback() {
+            checkoutFallbackLink.href = currentPlan().fallbackUrl;
+            checkoutFallback.classList.add("show");
+            checkoutFallback.scrollIntoView({ block: "nearest" });
+          }
+
+          function openCheckout(planKey, opener) {
+            if (!CHECKOUT_PLANS[planKey]) planKey = "academy";
+            currentPlanKey = planKey;
+            lastOpener = opener || null;
+            paymentCompleted = false;
+            var plan = currentPlan();
+            checkoutTitle.textContent = plan.title;
+            checkoutBlurb.textContent = plan.blurb;
+            checkoutPrice.textContent = plan.displayPrice;
+            checkoutPay.textContent = "Pay " + plan.displayPrice + " with Paystack →";
+            checkoutPay.disabled = false;
+            hideStatus();
+            checkoutFallback.classList.remove("show");
+            checkoutSuccess.classList.remove("show");
+            checkoutFormView.style.display = "";
+            checkoutOverlay.classList.add("open");
+            document.body.classList.add("checkout-open");
+            /* Keep any name/email/phone already entered. */
+            var firstEmpty = !cName.value.trim() ? cName : (!cEmail.value.trim() ? cEmail : cPhone);
+            firstEmpty.focus();
+          }
+
+          function closeCheckout() {
+            checkoutOverlay.classList.remove("open");
+            document.body.classList.remove("checkout-open");
+            if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+          }
+
+          document.querySelectorAll("[data-checkout-plan]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              openCheckout(btn.getAttribute("data-checkout-plan"), btn);
+            });
+          });
+
+          document.getElementById("checkoutClose").addEventListener("click", closeCheckout);
+          document.getElementById("checkoutDone").addEventListener("click", closeCheckout);
+          checkoutOverlay.addEventListener("click", function (ev) {
+            if (ev.target === checkoutOverlay) closeCheckout();
+          });
+          document.addEventListener("keydown", function (ev) {
+            if (!checkoutOverlay.classList.contains("open")) return;
+            if (ev.key === "Escape") { closeCheckout(); return; }
+            if (ev.key !== "Tab") return;
+            /* Keep focus inside the dialog while it is open. */
+            var focusables = Array.prototype.slice.call(
+              checkoutOverlay.querySelectorAll("button, input, a[href]")
+            ).filter(function (el) {
+              return !el.disabled && el.offsetParent !== null;
+            });
+            if (!focusables.length) return;
+            var first = focusables[0];
+            var last = focusables[focusables.length - 1];
+            if (ev.shiftKey && document.activeElement === first) {
+              ev.preventDefault(); last.focus();
+            } else if (!ev.shiftKey && document.activeElement === last) {
+              ev.preventDefault(); first.focus();
+            }
+          });
+
+          [cName, cEmail, cPhone].forEach(function (input) {
+            input.addEventListener("input", function () {
+              input.setAttribute("aria-invalid", "false");
+              var err = document.getElementById(input.id + "Error");
+              if (err) err.classList.remove("show");
+            });
+          });
+
+          checkoutForm.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            var name = cName.value.trim();
+            var email = cEmail.value.trim();
+            var phone = cPhone.value.trim();
+            var phoneDigits = phone.replace(/\D/g, "");
+
+            var okName = setFieldError(cName, "cNameError", name.length < 2);
+            var okEmail = setFieldError(cEmail, "cEmailError",
+              !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email));
+            var okPhone = setFieldError(cPhone, "cPhoneError",
+              phoneDigits.length < 7 || phoneDigits.length > 15);
+
+            if (!okName || !okEmail || !okPhone) {
+              showStatus("Please check the highlighted fields, then try again.");
+              (!okName ? cName : (!okEmail ? cEmail : cPhone)).focus();
+              return;
+            }
+
+            hideStatus();
+            checkoutFallback.classList.remove("show");
+
+            if (typeof PaystackPop === "undefined" || !PaystackPop.setup) {
+              showStatus("The in-site payment form could not load. Your details are still here — please use the fallback link below, or check your connection and try again.");
+              showFallback();
+              return;
+            }
+
+            var plan = currentPlan();
+            var reference = "lovabuild-" + currentPlanKey + "-" +
+              Date.now().toString(36) + "-" +
+              Math.random().toString(36).slice(2, 10);
+
+            checkoutPay.disabled = true;
+            checkoutPay.textContent = "Opening secure Paystack form…";
+
+            try {
+              var handler = PaystackPop.setup({
+                key: PAYSTACK_PUBLIC_KEY,
+                email: email,
+                amount: plan.amountKobo,
+                currency: "NGN",
+                ref: reference,
+                metadata: {
+                  plan: plan.name,
+                  customer_name: name,
+                  phone: phone,
+                  custom_fields: [
+                    { display_name: "Plan", variable_name: "plan", value: plan.name },
+                    { display_name: "Customer Name", variable_name: "customer_name", value: name },
+                    { display_name: "Phone", variable_name: "phone", value: phone }
+                  ]
+                },
+                callback: function (response) {
+                  paymentCompleted = true;
+                  checkoutPay.disabled = false;
+                  checkoutPay.textContent = "Pay " + plan.displayPrice + " with Paystack →";
+                  checkoutFormView.style.display = "none";
+                  checkoutSuccessText.textContent = plan.successText;
+                  checkoutReference.textContent = (response && response.reference) || reference;
+                  checkoutSuccess.classList.add("show");
+                  checkoutSuccessTitle.focus();
+                },
+                onClose: function () {
+                  checkoutPay.disabled = false;
+                  checkoutPay.textContent = "Pay " + plan.displayPrice + " with Paystack →";
+                  if (!paymentCompleted) {
+                    showStatus("Payment was not completed — no charge was made. Your details are still here, so you can try again whenever you are ready.");
+                    checkoutPay.focus();
+                  }
+                }
+              });
+              handler.openIframe();
+            } catch (err) {
+              checkoutPay.disabled = false;
+              checkoutPay.textContent = "Pay " + plan.displayPrice + " with Paystack →";
+              showStatus("The in-site payment form could not open. Your details are still here — please use the fallback link below, or try again.");
+              showFallback();
+            }
           });
         }
       })();
