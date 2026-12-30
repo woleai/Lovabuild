@@ -11,9 +11,9 @@
     <meta property="og:title" content="Lovabuild — Learn to Build, Create &amp; Film with AI" />
     <meta property="og:description" content="Build apps, create ad assets and make AI films. Academy ₦50,000, Inner Circle ₦100,000, Studio commissions ₦150,000 — pay in naira with Paystack." />
     <meta property="og:url" content="https://lovabuild.com/" />
-    <meta property="og:image" content="https://lovabuild.com/og-image.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://lovabuild.com/og-image.png">
+<meta property="og:image" content="https://lovabuild.com/og-image.png" />
+<meta name="twitter:image" content="https://lovabuild.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Lovabuild — Learn to Build, Create &amp; Film with AI" />
     <meta name="twitter:description" content="Build apps, create ad assets and make AI films. Academy ₦50,000, Inner Circle ₦100,000, Studio commissions ₦150,000 — pay in naira with Paystack." />
     <script type="application/ld+json">
@@ -503,15 +503,19 @@
       @media (max-width:880px){ .reel-grid{ grid-template-columns:1fr; } .reel-card{ transform:none !important; } }
 
       /* ---------- mentor ---------- */
-      .mentor-grid{ display:grid; grid-template-columns:400px 1fr; gap:56px; align-items:center; max-width:1020px; margin:0 auto; }
-      .mentor-photo{ position:relative; transform:rotate(-2deg); }
+      section.band-mint.mentor-section{ background-color:#F3E5C3; padding:64px 0; }
+      section.mentor-section .caramel-text{ color:var(--caramel-deep); }
+      .mentor-grid{ display:grid; grid-template-columns:300px 1fr; gap:48px; align-items:center; max-width:940px; margin:0 auto; }
+      .mentor-photo{ position:relative; transform:rotate(-1.2deg); width:100%; }
       .mentor-photo .frame{
-        border:3px solid var(--ink); border-radius:26px; overflow:hidden; box-shadow:0 16px 34px rgba(43,22,8,.22); background:#EFE0BC;
+        border:3px solid var(--ink); border-radius:24px; overflow:hidden; box-shadow:0 14px 28px rgba(43,22,8,.2); background:#EFE0BC;
+        aspect-ratio:4/5; max-height:375px;
       }
-      .mentor-photo .sticker{ top:26px; left:-30px; transform:rotate(-32deg); background:var(--caramel); color:var(--ink); }
-      .mentor-copy h2{ font-size:clamp(2.3rem,4.4vw,3.4rem); margin:0 0 6px; }
-      .mentor-copy .hand{ font-size:1.6rem; color:var(--ink); display:block; margin-bottom:16px; }
-      .mentor-copy p{ color:#4A2E18; font-size:1.08rem; margin:0 0 14px; max-width:36rem; }
+      .mentor-photo .frame img{ width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
+      .mentor-photo .sticker{ top:-14px; left:18px; transform:rotate(-4deg); background:var(--caramel); color:var(--ink); z-index:2; }
+      .mentor-copy h2{ font-size:clamp(2.2rem,4vw,3rem); margin:0 0 6px; }
+      .mentor-copy .hand{ font-size:1.15rem; color:var(--caramel-deep); display:block; margin-bottom:16px; }
+      .mentor-copy p{ color:#4A2E18; font-size:1.04rem; margin:0 0 14px; max-width:36rem; }
       .mentor-copy p strong{ color:var(--ink); }
       .cred-chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
       .cred-chips span{ border:2px solid var(--ink); background:var(--card); border-radius:999px; padding:6px 15px; font-weight:800; font-size:.9rem; box-shadow:0 3px 8px rgba(43,22,8,.16); }
@@ -745,7 +749,7 @@
         .steps{ grid-template-columns:repeat(2,1fr); }
         .why-grid{ grid-template-columns:repeat(2,1fr); }
         .proof-grid{ grid-template-columns:repeat(2,1fr); }
-        .mentor-grid{ grid-template-columns:340px 1fr; gap:36px; }
+        .mentor-grid{ grid-template-columns:270px 1fr; gap:36px; }
       }
       @media (max-width:880px){
         .nav-links a:not(.btn){ display:none; }
@@ -759,7 +763,11 @@
         .studio-grid{ grid-template-columns:1fr; }
         .price-grid{ grid-template-columns:1fr; max-width:520px; margin:0 auto; }
         .price-card.featured{ transform:none; }
-        .mentor-grid{ grid-template-columns:1fr; max-width:520px; }
+        .mentor-grid{ grid-template-columns:1fr; max-width:560px; gap:36px; }
+        .mentor-photo{ max-width:260px; margin:0 auto; }
+        .mentor-copy{ text-align:center; }
+        .mentor-copy p{ margin-left:auto; margin-right:auto; }
+        .mentor-copy .cred-chips{ justify-content:center; }
         .gloss-grid{ grid-template-columns:repeat(2,1fr); }
         .offer-text small{ display:none; }
       }
@@ -780,8 +788,9 @@
         .sticker-crafts{ right:2px; }
         .sticker-watch{ left:2px; }
         .faq-body-inner{ margin-left:22px; }
-        .mentor-photo{ transform:none; }
-        .mentor-photo .sticker{ left:12px; }
+        .mentor-photo{ transform:none; max-width:240px; }
+        .mentor-photo .sticker{ left:12px; top:-12px; }
+        section.band-mint.mentor-section{ padding:52px 0; }
         body.bar-shown{ padding-bottom:136px; }
       }
       @media (prefers-reduced-motion: reduce){
@@ -1939,7 +1948,7 @@
       </section>
 
       <!-- ══════════ MENTOR ══════════ -->
-      <section class="band-mint">
+      <section class="band-mint mentor-section">
         <div class="wrap">
           <div class="mentor-grid">
             <div class="mentor-photo">
