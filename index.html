@@ -246,8 +246,12 @@ header.nav{position:sticky;top:0;z-index:50;background:var(--espresso);border-bo
 .proof li{font-weight:600;color:#4A2E18}
 .proof li::before{content:"★";color:var(--caramel);margin-right:9px}
 .proof li b{color:var(--ink)}
-.proof .testimonials{display:grid;gap:10px}
-.proof .testimonials a{font-weight:800;color:var(--caramel-deep);text-underline-offset:3px}
+.proof .testimonials{display:grid;gap:12px}
+.proof .testimonial-btn{display:flex;align-items:center;gap:12px;width:100%;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:1rem;color:var(--ink);background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:9px 18px 9px 10px;min-height:52px;cursor:pointer;text-align:left;box-shadow:3px 3px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease}
+.proof .testimonial-btn:hover{transform:translate(-2px,-2px) rotate(-.5deg);box-shadow:5px 5px 0 var(--ink)}
+.proof .testimonial-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.proof .testimonial-btn .play{display:inline-grid;place-items:center;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--gold);border:2.5px solid var(--ink);font-size:.72rem;padding-left:2px}
+.proof .testimonial-btn:focus-visible,.video-close:focus-visible,.video-fallback:focus-visible{outline:3px solid var(--caramel-deep);outline-offset:3px}
 
 /* pricing */
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:stretch}
@@ -338,6 +342,22 @@ body.checkout-open{overflow:hidden}
 .checkout-success a.mail{color:var(--caramel-deep);font-weight:800}
 .checkout-success .btn{width:100%}
 
+/* testimonial video popup */
+body.video-open{overflow:hidden}
+.video-overlay{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(43,22,8,.78)}
+.video-overlay.open{display:flex}
+.video-dialog{width:100%;max-width:880px;max-height:calc(100dvh - 36px);overflow-y:auto;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:28px;box-shadow:9px 9px 0 rgba(0,0,0,.55);padding:22px 22px 20px;transform:rotate(-.4deg)}
+.video-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.video-kicker{display:inline-block;font-family:"Baloo 2",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.76rem;color:var(--ink);background:var(--gold);border:2.5px solid var(--ink);border-radius:999px;padding:3px 13px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg);margin-bottom:10px}
+.video-head h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:800}
+.video-close{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--cream);border:2.5px solid var(--ink);color:var(--ink);font-size:1.05rem;font-weight:800;cursor:pointer;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.video-close:hover{transform:translate(-1px,-1px) rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:var(--espresso);border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:5px 5px 0 var(--ink)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.video-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px}
+.video-foot p{margin:0;color:var(--ink-soft);font-weight:700;font-size:.92rem}
+.video-fallback{font-weight:800;color:var(--caramel-deep);text-underline-offset:3px;white-space:nowrap}
+
 @media (max-width:960px){
   .tracks,.offers,.price-grid{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
   .about-grid{grid-template-columns:220px 1fr}
@@ -367,6 +387,11 @@ body.checkout-open{overflow:hidden}
   .checkout-body{padding:20px}
   .checkout-head h2{font-size:1.55rem}
   .checkout-price{font-size:1.85rem}
+  .video-overlay{padding:12px}
+  .video-dialog{max-height:calc(100dvh - 24px);padding:16px 14px 16px;border-radius:24px;transform:none}
+  .video-head{margin-bottom:12px}
+  .video-close{width:48px;height:48px}
+  .video-frame{border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
   .final{padding:46px 22px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -630,8 +655,8 @@ body.checkout-open{overflow:hidden}
               <li><b>Betdaybook</b> — football analytics with AI picks</li>
             </ul>
             <div class="testimonials">
-              <a href="https://youtu.be/qh3eD-4nheM" target="_blank" rel="noopener">Watch Jeniffer's testimonial →</a>
-              <a href="https://youtu.be/8JJb7tWY5Zg" target="_blank" rel="noopener">Watch John Karol's testimonial →</a>
+              <button type="button" class="testimonial-btn" data-video-id="qh3eD-4nheM" data-video-title="Jeniffer's testimonial" aria-haspopup="dialog"><span class="play" aria-hidden="true">▶</span><span>Watch Jeniffer's testimonial</span></button>
+              <button type="button" class="testimonial-btn" data-video-id="8JJb7tWY5Zg" data-video-title="John Karol's testimonial" aria-haspopup="dialog"><span class="play" aria-hidden="true">▶</span><span>Watch John Karol's testimonial</span></button>
             </div>
           </div>
         </div>
@@ -750,6 +775,24 @@ body.checkout-open{overflow:hidden}
         <small>© 2026 Lovabuild · A school &amp; studio by Wole Akinloye · Lagos, working worldwide</small>
       </div>
     </footer>
+
+    <!-- ══════════ TESTIMONIAL VIDEO POPUP ══════════ -->
+    <div class="video-overlay" id="videoOverlay">
+      <div class="video-dialog" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+        <div class="video-head">
+          <div>
+            <span class="video-kicker">Testimonial</span>
+            <h2 id="videoTitle">Testimonial</h2>
+          </div>
+          <button type="button" class="video-close" id="videoClose" aria-label="Close video">✕</button>
+        </div>
+        <div class="video-frame" id="videoFrame"></div>
+        <div class="video-foot">
+          <p>Playing right here on Lovabuild.</p>
+          <a class="video-fallback" id="videoFallback" href="https://youtu.be/qh3eD-4nheM" target="_blank" rel="noopener">Watch on YouTube →</a>
+        </div>
+      </div>
+    </div>
 
     <!-- ══════════ IN-SITE PAYSTACK CHECKOUT ══════════ -->
     <div class="checkout-overlay" id="checkoutOverlay">
@@ -1089,6 +1132,74 @@ body.checkout-open{overflow:hidden}
             }
           });
         }
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+        /* Testimonial videos play in a popup on Lovabuild instead of
+           sending visitors away to YouTube. The iframe is created on
+           open and removed on close, so playback and audio stop. */
+        var overlay = document.getElementById("videoOverlay");
+        var frame = document.getElementById("videoFrame");
+        var title = document.getElementById("videoTitle");
+        var closeBtn = document.getElementById("videoClose");
+        var fallback = document.getElementById("videoFallback");
+        if (!overlay || !frame || !closeBtn) return;
+        var lastOpener = null;
+
+        function openVideo(btn) {
+          var videoId = btn.getAttribute("data-video-id");
+          var videoTitle = btn.getAttribute("data-video-title") || "Testimonial";
+          if (!videoId) return;
+          lastOpener = btn;
+          title.textContent = videoTitle;
+          fallback.href = "https://youtu.be/" + videoId;
+          frame.textContent = "";
+          var iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube-nocookie.com/embed/" + videoId + "?autoplay=1&rel=0";
+          iframe.title = videoTitle + " (YouTube video player)";
+          iframe.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          frame.appendChild(iframe);
+          overlay.classList.add("open");
+          document.body.classList.add("video-open");
+          closeBtn.focus();
+        }
+
+        function closeVideo() {
+          if (!overlay.classList.contains("open")) return;
+          overlay.classList.remove("open");
+          document.body.classList.remove("video-open");
+          frame.textContent = "";
+          if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+          lastOpener = null;
+        }
+
+        document.querySelectorAll("[data-video-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () { openVideo(btn); });
+        });
+        closeBtn.addEventListener("click", closeVideo);
+        overlay.addEventListener("click", function (ev) {
+          if (ev.target === overlay) closeVideo();
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (!overlay.classList.contains("open")) return;
+          if (ev.key === "Escape") { closeVideo(); return; }
+          if (ev.key !== "Tab") return;
+          var focusables = [closeBtn, fallback].filter(function (el) {
+            return el && el.offsetParent !== null;
+          });
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (ev.shiftKey && document.activeElement === first) {
+            ev.preventDefault(); last.focus();
+          } else if (!ev.shiftKey && document.activeElement === last) {
+            ev.preventDefault(); first.focus();
+          }
+        });
       })();
     </script>
   </body>
